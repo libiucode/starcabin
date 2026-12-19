@@ -33,16 +33,32 @@
 | **开源自部署（免费）** | 有 Linux 服务器、希望完全自主掌控环境与隔离策略的个人与团队 | 按下方 [3 步快速开始](#3-步快速开始) 搭建，支持单舱免 Docker 与多舱隔离 Docker 两种模式 |
 | **省心成品版（独享星舱）** | 不想折腾服务器、网络出口与运维配置，希望到手即用 | 直接访问 **[星舱商城 https://tongjiai.icu/](https://tongjiai.icu/)** 获取开箱即用的独享星舱 |
 
+<p align="center">
+  <img src="docs/assets/two-paths-cn.jpg" alt="StarCabin 两条路径对比：MIT 开源自部署 vs 成品独享星舱" width="860" />
+</p>
+
 > 已有旧版 `orca-claude` / `us-claude` 客户端的设备无需更换命令，底层 CLI 与脚本保持完全向后兼容；已有 v2.8 及更早托管集群升级至 v2.9 时，请先阅读 [迁移与恢复](docs/ISOLATION.md#已有环境迁移)。
 
 ---
 
 ## 核心特性
 
-- **单舱强隔离与最小权限收口**
-  - 单舱单并发原子锁与只读根文件系统，隔离工作区与运行时目录，杜绝跨舱凭据混用。
-  - 独立固定网络出口、内核级 Kill-Switch 防直连、容器内零能力 `_proxy` 桥接与本地加密 DNS（DoH Stub）。
-  - 内置 `egress-guard` 多域一致性预检、出口基准锁、90 秒瞬断软租约与 `mihomo_config_check.py` 静态配置校验。
+### 单舱强隔离与最小权限收口
+
+<p align="center">
+  <img src="docs/assets/isolation-contrast-cn.jpg" alt="传统混用环境与星舱单舱独立隔离架构对比" width="860" />
+</p>
+
+- 单舱单并发原子锁与只读根文件系统，隔离工作区与运行时目录，杜绝跨舱凭据混用。
+- 独立固定网络出口、内核级 Kill-Switch 防直连、容器内零能力 `_proxy` 桥接与本地加密 DNS（DoH Stub）。
+- 内置 `egress-guard` 多域一致性预检、出口基准锁、90 秒瞬断软租约与 `mihomo_config_check.py` 静态配置校验。
+
+### 一座星舱，全平台四端直通
+
+<p align="center">
+  <img src="docs/assets/four-entries-cn.jpg" alt="星舱核心：一座星舱四端直通（网页工作台、Orca 桌面端、Cursor / VS Code、原生终端 CLI）" width="860" />
+</p>
+
 - **macOS / Linux / Windows 全平台客户端**
   - 原生支持 macOS（Bash / LaunchAgent）、Linux（Bash / systemd）、WSL2 以及纯原生 Windows PowerShell + OpenSSH（免 WSL）。
   - 一键生成设备专属接入包（`pack-client.sh`），一机一密、目标电脑粘贴 1 条命令自动配好私钥权限与后台隧道。
